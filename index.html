@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>Faqih Abdullah</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      type="text/javascript"
+      src="https://cdn.emailjs.com/dist/email.min.js"
+    ></script>
+    <!-- library supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              "electric-blue": "#00BFFF",
+              "cyan-glow": "#00FFFF",
+              "purple-glow": "#8B5CF6",
+              "pink-glow": "#EC4899",
+              "green-glow": "#10B981",
+              "orange-glow": "#F59E0B",
+              "dark-bg": "#0F0F23",
+              "dark-card": "#1A1A2E",
+              "light-bg": "#F1F5F9",
+              "light-card": "#FEFEFE",
+            },
+            boxShadow: {
+              "neuro-dark": "8px 8px 16px #0a0a0a, -8px -8px 16px #1e1e1e",
+              "neuro-light": "8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff",
+              glow: "0 0 20px rgba(0, 191, 255, 0.5)",
+              "glow-strong": "0 0 30px rgba(0, 255, 255, 0.8)",
+              "glow-purple": "0 0 20px rgba(139, 92, 246, 0.6)",
+              "glow-pink": "0 0 20px rgba(236, 72, 153, 0.6)",
+              "glow-green": "0 0 20px rgba(16, 185, 129, 0.6)",
+            },
+            animation: {
+              typing:
+                "typing 3.5s steps(40, end), blink-caret .75s step-end infinite",
+              float: "float 6s ease-in-out infinite",
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              "bounce-slow": "bounce 3s infinite",
+              "spin-slow": "spin 8s linear infinite",
+              wiggle: "wiggle 1s ease-in-out infinite",
+              gradient: "gradient 15s ease infinite",
+              "slide-up": "slideUp 0.5s ease-out",
+              "slide-in": "slideIn 0.6s ease-out",
+              "scale-in": "scaleIn 0.5s ease-out",
+              "fade-in": "fadeIn 0.5s ease-out",
+            },
+            keyframes: {
+              typing: {
+                from: { width: "0" },
+                to: { width: "100%" },
+              },
+              "blink-caret": {
+                "from, to": { borderColor: "transparent" },
+                "50%": { borderColor: "#00BFFF" },
+              },
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-8px)" },
+              },
+              wiggle: {
+                "0%, 100%": { transform: "rotate(-3deg)" },
+                "50%": { transform: "rotate(3deg)" },
+              },
+              gradient: {
+                "0%, 100%": { backgroundPosition: "0% 50%" },
+                "50%": { backgroundPosition: "100% 50%" },
+              },
+              slideUp: {
+                from: { transform: "translateY(100px)", opacity: "0" },
+                to: { transform: "translateY(0)", opacity: "1" },
+              },
+              slideIn: {
+                from: { transform: "translateX(-100px)", opacity: "0" },
+                to: { transform: "translateX(0)", opacity: "1" },
+              },
+              scaleIn: {
+                from: { transform: "scale(0.8)", opacity: "0" },
+                to: { transform: "scale(1)", opacity: "1" },
+              },
+              fadeIn: {
+                from: { opacity: "0" },
+                to: { opacity: "1" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/css">
+      /* Enhanced Custom Styles with Mobile Support */
+      .glass {
+        background: rgba(224, 224, 224, 0.3);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(70, 70, 70, 0.1);
+      }
+
+      .glass-light {
+        background: rgba(164, 153, 153, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(0, 0, 0, 0.6);
+      }
+
+      .gradient-bg {
+        background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+      }
+
+      .skill-bar {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .skill-progress {
+        height: 100%;
+        background: linear-gradient(90deg, #00bfff, #8b5cf6, #ec4899);
+        border-radius: inherit;
+        transform: translateX(-100%);
+        transition: transform 2s ease-in-out;
+      }
+
+      .skill-progress.animate {
+        transform: translateX(0);
+      }
+
+      .tech-icon {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        filter: grayscale(100%) brightness(0.8);
+      }
+
+      .tech-icon:hover,
+      .tech-icon:active {
+        filter: grayscale(0%) brightness(1.2);
+        transform: translateY(-10px) scale(1.1);
+      }
+
+      .project-card {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .project-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .project-card:hover::before,
+      .project-card:active::before {
+        left: 100%;
+      }
+
+      .project-card:hover,
+      .project-card:active {
+        transform: translateY(-10px) scale(1.02);
+      }
+
+      .floating-label {
+        transition: all 0.3s ease;
+        pointer-events: none;
+      }
+
+      .form-input:focus + .floating-label,
+      .form-input:not(:placeholder-shown) + .floating-label {
+        transform: translateY(-25px) scale(0.8);
+        color: #00bfff;
+      }
+
+      .testimonial-card {
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .testimonial-card:hover,
+      .testimonial-card:active {
+        transform: scale(1.05);
+      }
+
+      .testimonial-content {
+        flex-grow: 1;
+      }
+
+      /* Responsive Grid Fixes - TIDAK DIUBAH */
+      @media (max-width: 768px) {
+        .github-activity {
+          grid-template-columns: repeat(26, 1fr);
+        }
+
+        .activity-day {
+          width: 8px;
+          height: 8px;
+          min-width: 8px;
+        }
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+      }
+
+      .modal.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .modal-content {
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 2rem;
+        max-width: 500px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: scaleIn 0.3s ease-out;
+        margin: 1rem;
+      }
+
+      @media (max-width: 640px) {
+        .modal-content {
+          padding: 1.5rem;
+          margin: 0.5rem;
+        }
+      }
+
+      .star-rating {
+        display: flex;
+        gap: 4px;
+        margin: 8px 0;
+      }
+
+      .star {
+        font-size: 20px;
+        color: #374151;
+        cursor: pointer;
+        transition: color 0.2s ease;
+        min-height: 44px;
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .star:hover,
+      .star:active,
+      .star.active {
+        color: #fbbf24;
+      }
+
+      /* FIXED: Better spacing for cards with mobile support */
+      .card-grid {
+        display: grid;
+        gap: 1.5rem;
+        width: 100%;
+      }
+
+      /* Mobile First Approach */
+      .card-grid.cols-1,
+      .card-grid.cols-2,
+      .card-grid.cols-3,
+      .card-grid.cols-4 {
+        grid-template-columns: 1fr;
+      }
+
+      /* Tablet */
+      @media (min-width: 640px) {
+        .card-grid {
+          gap: 2rem;
+        }
+        
+        .card-grid.cols-2,
+        .card-grid.cols-3,
+        .card-grid.cols-4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* Desktop */
+      @media (min-width: 1024px) {
+        .card-grid.cols-3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .card-grid.cols-4 {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      /* FIXED: Enhanced Skills Section with Mobile Support */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        justify-items: center;
+        align-items: start;
+      }
+
+      @media (min-width: 480px) {
+        .skills-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.5rem;
+        }
+      }
+
+      @media (min-width: 640px) {
+        .skills-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      @media (min-width: 768px) {
+        .skills-grid {
+          grid-template-columns: repeat(5, 1fr);
+          gap: 2rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .skills-grid {
+          grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        }
+      }
+
+      .skill-card {
+        background: rgb(255, 255, 255);
+        border: black;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 1rem;
+        width: 100%;
+        max-width: 140px;
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      @media (min-width: 640px) {
+        .skill-card {
+          padding: 1.5rem;
+        }
+      }
+
+      .skill-card:hover,
+      .skill-card:active {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(0, 191, 255, 0.3);
+        border-color: rgba(0, 191, 255, 0.5);
+      }
+
+      .skill-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transition: left 0.6s;
+      }
+
+      .skill-card:hover::before,
+      .skill-card:active::before {
+        left: 100%;
+      }
+
+      .skill-icon-wrapper {
+        width: 50px;
+        height: 50px;
+        margin: 0 auto 0.75rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      @media (min-width: 640px) {
+        .skill-icon-wrapper {
+          width: 60px;
+          height: 60px;
+          margin: 0 auto 1rem;
+        }
+      }
+
+      .skill-icon {
+        font-size: 1.5rem;
+        color: rgb(0, 0, 0);
+        z-index: 2;
+        position: relative;
+      }
+
+      @media (min-width: 640px) {
+        .skill-icon {
+          font-size: 2rem;
+        }
+      }
+
+      .skill-name {
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #e5e7eb;
+      }
+
+      @media (min-width: 640px) {
+        .skill-name {
+          font-size: 0.875rem;
+        }
+      }
+
+      .skill-level {
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .skill-level-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00bfff, #8b5cf6);
+        border-radius: 2px;
+        transform: translateX(-100%);
+        transition: transform 1.5s ease-out;
+      }
+
+      .skill-level-fill.animate {
+        transform: translateX(0);
+      }
+
+      /* Touch-friendly improvements */
+      @media (hover: none) and (pointer: coarse) {
+        .skill-card:active,
+        .project-card:active,
+        .testimonial-card:active {
+          transform: scale(0.98);
+        }
+      }
+
+      /* Ensure proper touch targets */
+      button, .skill-card, .project-card, .testimonial-card {
+        min-height: 44px;
+        min-width: 44px;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 dark:bg-dark-bg text-gray-700 dark:text-gray-200 font-sans transition-colors duration-300"
+  >
+    <!-- Enhanced Header -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 glass-light dark:glass transition-all duration-300"
+    >
+      <div class="container mx-auto px-4 sm:px-6 py-4">
+        <div class="flex justify-between items-center">
+          <!-- Enhanced Logo -->
+          <a href="#" class="text-xl sm:text-2xl font-bold text-electric-blue">
+            <span class="gradient-bg bg-clip-text text-transparent"
+              >Pakihaa </span
+            ><span class="text-electric-blue">Portofilio</span>
+          </a>
+
+          <!-- Navigation -->
+          <nav class="hidden md:flex space-x-6 lg:space-x-8">
+            <a
+              href="#home"
+              class="nav-link active py-2 text-sm lg:text-base text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+              >Home</a
+            >
+            <a
+              href="#about"
+              class="nav-link py-2 text-sm lg:text-base text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+              >About</a
+            >
+            <a
+              href="#projects"
+              class="nav-link py-2 text-sm lg:text-base text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+              >Projects</a
+            >
+            <a
+              href="#skills"
+              class="nav-link py-2 text-sm lg:text-base text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+              >Skills</a
+            >
+            <a
+              href="#testimonials"
+              class="nav-link py-2 text-sm lg:text-base text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+              >Testimonials</a
+            >
+            <a
+              href="#contact"
+              class="nav-link py-2 text-sm lg:text-base text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+              >Contact</a
+            >
+          </nav>
+
+          <!-- Enhanced Theme Toggle -->
+          <button
+            id="theme-toggle"
+            class="p-2 sm:p-3 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 dark:from-blue-500 dark:to-purple-600 hover:shadow-glow transition-all duration-300 transform hover:scale-110"
+          >
+            <i
+              class="fas fa-sun text-white dark:hidden text-sm sm:text-base"
+            ></i>
+            <i
+              class="fas fa-moon text-white hidden dark:block text-sm sm:text-base"
+            ></i>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-button"
+            class="md:hidden text-gray-800 dark:text-gray-200 focus:outline-none ml-2"
+          >
+            <i class="fas fa-bars text-xl sm:text-2xl"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden mt-4 pb-4 space-y-2">
+          <a
+            href="#home"
+            class="block py-2 text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+            >Home</a
+          >
+          <a
+            href="#about"
+            class="block py-2 text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+            >About</a
+          >
+          <a
+            href="#projects"
+            class="block py-2 text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+            >Projects</a
+          >
+          <a
+            href="#skills"
+            class="block py-2 text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+            >Skills</a
+          >
+          <a
+            href="#testimonials"
+            class="block py-2 text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+            >Testimonials</a
+          >
+          <a
+            href="#contact"
+            class="block py-2 text-gray-800 dark:text-gray-200 hover:text-electric-blue dark:hover:text-electric-blue transition-colors"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Enhanced Hero Section -->
+    <section
+      id="home"
+      class="min-h-screen flex items-center justify-center relative overflow-hidden"
+    >
+      <div class="absolute inset-0 gradient-bg opacity-20"></div>
+      <div class="absolute inset-0">
+        <div
+          class="absolute top-1/4 left-1/4 w-32 h-32 bg-electric-blue rounded-full filter blur-3xl opacity-30 animate-float"
+        ></div>
+        <div
+          class="absolute bottom-1/3 right-1/4 w-40 h-40 bg-purple-glow rounded-full filter blur-3xl opacity-20 animate-float"
+          style="animation-delay: 1s"
+        ></div>
+        <div
+          class="absolute top-1/2 left-1/2 w-24 h-24 bg-pink-glow rounded-full filter blur-3xl opacity-25 animate-float"
+          style="animation-delay: 2s"
+        ></div>
+      </div>
+      <div class="container mx-auto px-4 sm:px-6 z-10 text-center">
+        <p
+          class="text-lg sm:text-xl md:text-2xl font-light mb-4 text-gray-400 animate-slide-in"
+        >
+          Hello, I'm
+        </p>
+        <h1
+          class="text-3xl sm:text-4xl md:text-6xl font-bold mb-6 text-white animate-scale-in"
+        >
+          <span class="typing-container">
+            <span
+              class="typing-text gradient-bg bg-clip-text text-transparent"
+              id="dev-name"
+              >Faqih Abdullah</span
+            >
+          </span>
+        </h1>
+        <h2
+          class="text-xl sm:text-2xl md:text-3xl font-light mb-8 text-electric-blue animate-slide-up"
+        >
+          <span class="typing-container" style="animation-delay: 3.5s">
+            <span class="typing-text" id="dev-title"></span>
+          </span>
+        </h2>
+        <div
+          class="flex flex-col sm:flex-row justify-center gap-4 mt-8 animate-slide-up"
+        >
+          <a
+            href="#projects"
+            class="px-6 sm:px-8 py-3 rounded-full bg-gradient-to-r from-electric-blue to-purple-glow text-white font-medium hover:shadow-glow-strong transform hover:scale-105 transition-all duration-300"
+            >View My Work</a
+          >
+          <a
+            href="#contact"
+            class="px-6 sm:px-8 py-3 rounded-full bg-transparent border-2 border-electric-blue text-electric-blue font-medium hover:bg-electric-blue hover:text-white hover:shadow-glow transform hover:scale-105 transition-all duration-300"
+            >Contact Me</a
+          >
+        </div>
+      </div>
+      <div
+        class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce-slow"
+      >
+        <a
+          href="#about"
+          class="text-white opacity-70 hover:opacity-100 transition-opacity"
+        >
+          <i class="fas fa-chevron-down text-2xl"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Enhanced About Section -->
+    <section id="about" class="py-16 sm:py-28 md:py-28 scroll-mt-20 md:scroll-mt-10">
+
+      <div class="container mx-auto px-4 sm:px-6">
+        <h2
+          class="text-2xl sm:text-3xl md:text-4xl font-bold mb-12 sm:mb-16 text-center relative -mt-5"
+        >
+          <span class="-ml-16 relative gradient-bg bg-clip-text text-transparent">
+            About Me
+          </span>
+        </h2>
+        <div
+          class="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12"
+        >
+          <div class="lg:w-2/5 flex justify-center">
+            <div class="relative animate-float -mt-10">
+              <div
+                class="w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden shadow-neuro-dark dark:shadow-neuro-dark border-4 border-gradient-to-r from-electric-blue via-purple-glow to-pink-glow"
+              >
+                <img
+                  src="image/profile.jpg"
+                  alt="Profile Photo"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div
+                class="absolute inset-0 rounded-full border-4 border-cyan-glow opacity-50 animate-pulse-slow"
+              ></div>
+              <div
+                class="absolute -top-4 -right-4 w-8 h-8 bg-green-glow rounded-full animate-pulse sparkle"
+              ></div>
+              <div
+                class="absolute -bottom-4 -left-4 w-6 h-6 bg-pink-glow rounded-full animate-pulse sparkle"
+                style="animation-delay: 1s"
+              ></div>
+            </div>
+          </div>
+          <div class="lg:w-3/5">
+            <h3 class="text-xl sm:text-2xl md:text-3xl font-bold mb-4">
+              I'm
+              <span class="gradient-bg bg-clip-text text-transparent"
+                >Faqih Abdullah</span
+              >, a Web Developer
+            </h3>
+            <p
+              class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed text-sm sm:text-base"
+            >
+              I specialize in building exceptional digital experiences that live
+              on the internet. With a focus on creating elegant, efficient, and
+              user-friendly applications, I bring ideas to life with code.
+            </p>
+            <p
+              class="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed text-sm sm:text-base"
+            >
+              As a recent graduate in web development, I've worked on various
+              projects during my studies and through freelance work—ranging from
+              simple websites to applications with complex features. I enjoy
+              combining technical skills with creative problem-solving to
+              deliver effective and engaging solutions.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              <div
+                class="flex items-center p-3 rounded-lg bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20"
+              >
+                <i
+                  class="fas fa-map-marker-alt text-electric-blue mr-3 text-lg"
+                ></i>
+                <span class="text-sm sm:text-base">Bekasi, Indonesia</span>
+              </div>
+              <div
+                class="flex items-center p-3 rounded-lg bg-gradient-to-r from-green-500/10 to-blue-500/10 border border-green-500/20"
+              >
+                <i class="fas fa-envelope text-green-glow mr-3 text-lg"></i>
+                <span class="text-sm sm:text-base">pakihaaao1@gmail.com</span>
+              </div>
+              <div
+                class="flex items-center p-3 rounded-lg bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20"
+              >
+                <i class="fas fa-phone text-purple-glow mr-3 text-lg"></i>
+                <span class="text-sm sm:text-base">+62 812 1031 3020</span>
+              </div>
+              <div
+                class="flex items-center p-3 rounded-lg bg-gradient-to-r from-orange-500/10 to-red-500/10 border border-orange-500/20"
+              >
+                <i
+                  class="fas fa-graduation-cap text-orange-glow mr-3 text-lg"
+                ></i>
+                <span class="text-sm sm:text-base"
+                  >Informatic Engginering, Telkom University Purwokerto</span
+                >
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a
+                href="file/FaqihCv.pdf"
+                download
+                class="px-6 py-3 rounded-full bg-gradient-to-r from-electric-blue to-purple-glow text-white font-medium hover:shadow-glow transform hover:scale-105 transition-all duration-300 text-center"
+              >
+                <i class="fas fa-download mr-2"></i> Download CV
+              </a>
+              <a
+                href="#contact"
+                class="px-6 py-3 rounded-full bg-transparent border-2 border-electric-blue text-electric-blue font-medium hover:bg-electric-blue hover:text-white hover:shadow-glow transform hover:scale-105 transition-all duration-300 text-center"
+              >
+                <i class="fas fa-paper-plane mr-2"></i> Hire Me
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Projects Section -->
+    <section
+      id="projects"
+      class="py-16 sm:py-20 md:py-28 md:scroll-mt-1 scroll-mt-20 bg-slate-100 dark:bg-gray-900"
+    >
+      <div class="container mx-auto px-4 sm:px-6">
+        <h2
+          class="text-2xl sm:text-3xl md:text-4xl font-bold mb-8 sm:mb-12 text-center"
+        >
+          <span class="relative gradient-bg bg-clip-text text-transparent">
+            My Projects
+          </span>
+        </h2>
+        <div class="card-grid cols-4">
+          
+          <!--Project web DT-ADV-->
+          <div
+            class="project-card rounded-xl overflow-hidden shadow-neuro-light dark:shadow-neuro-dark bg-light-card dark:bg-dark-card glass dark:glass border border-electric-blue/20"
+          >
+            <div class="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
+              <img
+                src="image/dt-adventure.png" 
+                alt="DT-Adventure"
+                class="w-100 h-100"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-dark-bg via-transparent to-transparent opacity-70"
+              ></div>
+              <div
+                class="absolute top-2 right-2 px-3 py-1 rounded-full bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-bold"
+              >
+                Full-Stack
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-base font-bold mb-2 text-gray-800 dark:text-white">
+                Platform Rental alat gunung (DT-Adventure)
+              </h3>
+              <p
+                class="text-gray-600 dark:text-gray-400 mb-4 text-xs text-justify"
+              >
+                Sistem informasi komprehensif untuk manajemen penyewaan barang dan juga penyewaan barang yang terhubung dengan whatssapp jika sudah membayar melalui QRIS atau Cash. Dibangun menggunakan arsitektur MVC untuk memastikan pengelolaan database relasional yang rapi, efisien, dan siap mendukung proses bisnis komersial.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-red-500 to-red-700 text-white font-medium">Laravel</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-blue-400 to-blue-600 text-white font-medium">MySQL</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-purple-500 to-purple-700 text-white font-medium">PHP</span>
+              </div>
+              <div class="flex gap-3">
+                <a href="https://github.com/pakihaaa01/DT-ADV" target="_blank" class="flex-1 px-4 py-2 rounded-full bg-transparent border border-electric-blue text-electric-blue text-sm font-medium hover:bg-electric-blue hover:text-white hover:shadow-glow transform hover:scale-105 transition-all duration-300 text-center">
+                  <i class="fab fa-github mr-1"></i> Code
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!--Project Mobile APP (DT-ADV)-->
+          <div
+            class="project-card rounded-xl overflow-hidden shadow-neuro-light dark:shadow-neuro-dark bg-light-card dark:bg-dark-card glass dark:glass border border-electric-blue/20"
+          >
+            <div class="relative aspect-video overflow-hidden bg-black flex items-center justify-center">
+              <img
+                src="image/dt-adventure.png"
+                alt="DT-Adventure Mobile App"
+                class="w-100 h-100 object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-dark-bg via-transparent to-transparent opacity-70"></div>
+              <div class="absolute top-2 right-2 px-3 py-1 rounded-full bg-gradient-to-r from-blue-400 to-cyan-500 text-white text-xs font-bold">
+                Mobile App
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-base font-bold mb-2 text-gray-800 dark:text-white">
+                DT-Adventure Mobile Application
+              </h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-4 text-xs text-justify">
+                Ekspansi platform penyewaan DT-Adventure ke dalam bentuk aplikasi mobile lintas platform. Dibangun menggunakan Flutter untuk memberikan pengalaman antarmuka yang responsif bagi pengguna, serta mendemonstrasikan kemampuan integrasi aplikasi mobile dengan sistem backend melalui konsumsi REST API.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-medium">Flutter</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-blue-500 to-blue-700 text-white font-medium">Dart</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-medium">REST API</span>
+              </div>
+              <div class="flex gap-3">
+                <a href="https://github.com/pakihaaa01/dt_adventure_app" target="_blank" class="flex-1 px-4 py-2 rounded-full bg-transparent border border-electric-blue text-electric-blue text-sm font-medium hover:bg-electric-blue hover:text-white hover:shadow-glow transform hover:scale-105 transition-all duration-300 text-center">
+                  <i class="fab fa-github mr-1"></i> Code
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!--Project Lung Cancer-->
+          <div
+            class="project-card rounded-xl overflow-hidden shadow-neuro-light dark:shadow-neuro-dark bg-light-card dark:bg-dark-card glass dark:glass border border-electric-blue/20"
+          >
+            <div class="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
+              <img
+                src="image/lung-cancer.jpg"
+                alt="Lung Cancer Prediction"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-dark-bg via-transparent to-transparent opacity-70"></div>
+              <div class="absolute top-2 right-2 px-3 py-1 rounded-full bg-gradient-to-r from-green-400 to-emerald-500 text-white text-xs font-bold">
+                Machine Learning
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-base font-bold mb-2 text-gray-800 dark:text-white">
+                Prediksi Risiko Kanker Paru-Paru (Random Forest)
+              </h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-4 text-xs text-justify">
+                Mengembangkan model klasifikasi menggunakan Random Forest berbasis Python. Merancang pipeline prapemrosesan data, menangani class imbalance menggunakan Random Oversampling (1:1), dan hyperparameter tuning dengan GridSearchCV. Mencapai akurasi 96,88%, presisi 100%, dan skor ROC-AUC 1.00 pada testing set.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-blue-500 to-yellow-500 text-white font-medium">Python</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-medium">Random Forest</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-medium">GridSearchCV</span>
+              </div>
+              <div class="flex gap-3">
+                <a href="https://github.com/pakihaaa01/lung-cancer-prediction" target="_blank" class="flex-1 px-4 py-2 rounded-full bg-transparent border border-electric-blue text-electric-blue text-sm font-medium hover:bg-electric-blue hover:text-white hover:shadow-glow transform hover:scale-105 transition-all duration-300 text-center">
+                  <i class="fab fa-github mr-1"></i> Notebook
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <!--Project gass emission-->
+          <div
+            class="project-card rounded-xl overflow-hidden shadow-neuro-light dark:shadow-neuro-dark bg-light-card dark:bg-dark-card glass dark:glass border border-pink-glow/20"
+          >
+            <div class="relative aspect-video overflow-hidden bg-black">
+              <img
+                src="image/emission-prediction.jpg"
+                alt="Spatial Analysis"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-dark-bg via-transparent to-transparent opacity-70"></div>
+              <div class="absolute top-2 right-2 px-3 py-1 rounded-full bg-gradient-to-r from-orange-400 to-red-500 text-white text-xs font-bold">
+                Data Science
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-base font-bold mb-2 text-gray-800 dark:text-white">
+                Analisis Spasial — Estimasi Skor Emisi Gas
+              </h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-4 text-xs text-justify">
+                Merancang sistem geospasial menggunakan GeoPandas dan OSMnx untuk mengekstraksi data infrastruktur perkotaan. Mengembangkan algoritma pemetaan grid 200x200m untuk menghitung kepadatan infrastruktur dan merumuskan model emisi: Skor = (a × KepadatanJalan) + (b × KepadatanBangunan) - (c × PersentaseAreaHijau).
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-blue-400 to-blue-600 text-white font-medium">GeoPandas</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-orange-500 to-orange-700 text-white font-medium">OSMnx</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-red-500 to-pink-600 text-white font-medium">Matplotlib</span>
+              </div>
+              <div class="flex gap-3">
+                <a href="https://github.com/pakihaaa01/gas-emission-prediction-in-tangerang-city" target="_blank" class="flex-1 px-4 py-2 rounded-full bg-transparent border border-pink-glow text-pink-glow text-sm font-medium hover:bg-pink-glow hover:text-white hover:shadow-glow-pink transform hover:scale-105 transition-all duration-300 text-center">
+                  <i class="fab fa-github mr-1"></i> Notebook
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!--Proect Kontenku-->
+          <div
+            class="project-card rounded-xl overflow-hidden shadow-neuro-light dark:shadow-neuro-dark bg-light-card dark:bg-dark-card glass dark:glass border border-pink-glow/20"
+          >
+            <div class="relative aspect-video overflow-hidden bg-black flex items-center justify-center">
+              <img
+                src="image/kontenku.png"
+                alt="Kontenku"
+                class="w-50 h-50 object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-dark-bg via-transparent to-transparent opacity-70"></div>
+              <div class="absolute top-2 right-2 px-3 py-1 rounded-full bg-gradient-to-r from-pink-400 to-rose-500 text-white text-xs font-bold">
+                Frontend UI/UX
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-base font-bold mb-2 text-gray-800 dark:text-white">
+                Sistem Manajemen Kontenku (Tubes IPPL)
+              </h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-4 text-xs text-justify">
+                Berperan sebagai <strong>Frontend Designer</strong> dalam proyek kolaborasi tim. Bertanggung jawab penuh merancang antarmuka pengguna (UI) yang intuitif dan melakukan <em>slicing</em> desain ke dalam kode menggunakan Tailwind CSS. Memastikan tata letak web responsif dan ramah pengguna untuk mendukung tiga <em>role</em> akses (admin, leader, dan team).
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-purple-400 to-purple-600 text-white font-medium">Figma</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-blue-400 to-blue-600 text-white font-medium">Tailwind CSS</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-gradient-to-r from-yellow-400 to-yellow-600 text-white font-medium">JavaScript</span>
+              </div>
+              <div class="flex gap-3">
+                <a href="https://github.com/pakihaaa01/KontenKu" target="_blank" class="flex-1 px-4 py-2 rounded-full bg-transparent border border-pink-glow text-pink-glow text-sm font-medium hover:bg-pink-glow hover:text-white hover:shadow-glow-pink transform hover:scale-105 transition-all duration-300 text-center">
+                  <i class="fab fa-github mr-1"></i> Code
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div> <div class="w-full flex justify-center items-center mt-16 mb-8">
+          <a
+            href="https://github.com/pakihaaa01"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-gradient-to-r from-electric-blue via-purple-glow to-pink-glow text-white font-medium hover:shadow-glow-strong transform hover:scale-105 transition-all duration-300"
+          >
+            <i class="fas fa-project-diagram mr-2"></i> View All Repositories
+          </a>
+        </div>
+        
+      </div>
+    </section>
+    <!-- Enhanced Skills Section with Better Layout -->
+    <section id="skills" class="py-16 sm:py-20 md:py-32 md:scroll-mt-1 scroll-mt-20">
+      <div class="container mx-auto px-4 sm:px-6">
+        <h2
+          class="text-2xl sm:text-3xl md:text-4xl font-bold mb-12 sm:mb-16 text-center"
+        >
+          <span class="relative gradient-bg bg-clip-text text-transparent">
+            My Skills
+          </span>
+        </h2>
+
+        <!-- Enhanced Technical Skills with Better Grid -->
+        <div class="mb-16">
+          <h3
+            class="text-xl sm:text-2xl font-bold mb-8 text-center gradient-bg bg-clip-text text-transparent"
+          >
+            Technical Skills
+          </h3>
+          <div class="skills-grid">
+            <!-- HTML -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="html">
+              <div
+                class="skill-icon-wrapper bg-gradient-to-br from-orange-400 to-red-500"
+              >
+                <i class="fab fa-html5 skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">HTML5</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- CSS -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="css">
+              <div
+                class="skill-icon-wrapper bg-gradient-to-br from-blue-400 to-blue-600"
+              >
+                <i class="fab fa-css3-alt skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">Tailwind CSS</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="js">
+              <div
+                class="skill-icon-wrapper bg-gradient-to-br from-yellow-400 to-yellow-600"
+              >
+                <i class="fab fa-js skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">JavaScript</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- Flutter -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="flutter">
+              <div class="skill-icon-wrapper bg-gradient-to-br from-cyan-400 to-blue-500">
+                <i class="fas fa-mobile-alt skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">Flutter</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- Dart -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="dart">
+              <div class="skill-icon-wrapper bg-gradient-to-br from-blue-400 to-blue-600">
+                <i class="fas fa-code skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">Dart</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- MySQL -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="mysql">
+              <div
+                class="skill-icon-wrapper bg-gradient-to-br from-green-500 to-green-700"
+              >
+                <i class="fas fa-database skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">MySQL</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- PHP -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="php">
+              <div
+                class="skill-icon-wrapper bg-gradient-to-br from-blue-500 to-yellow-500"
+              >
+                <i class="fab fa-php skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">PHP</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- Laravel -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="laravel">
+              <div
+                class="skill-icon-wrapper bg-gradient-to-br from-red-500 to-orange-500"
+              >
+                <i class="fab fa-laravel skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">Laravel</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- Figma -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="figma">
+              <div
+                class="skill-icon-wrapper bg-gradient-to-br from-purple-500 to-pink-500"
+              >
+                <i class="fab fa-figma skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">Figma</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- GitHub -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="github">
+              <div class="skill-icon-wrapper bg-gradient-to-br from-gray-700 to-black">
+                <i class="fab fa-github skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">GitHub</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- Vercel -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="vercel">
+              <div class="skill-icon-wrapper bg-gradient-to-br from-black to-gray-800">
+                <i class="fas fa-rocket skill-icon"></i> <!-- alternatif: pakai logo SVG kalau mau -->
+              </div>
+              <div class="skill-name text-black dark:text-white">Vercel</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+            <!-- Python -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="python">
+              <div class="skill-icon-wrapper bg-gradient-to-br from-blue-500 to-yellow-400">
+                <i class="fab fa-python skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">Python</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- Word -->
+            <div class="skill-card border-black border bg-white dark:bg-black skill-item" data-skill="word">
+              <div
+                class="skill-icon-wrapper bg-gradient-to-br from-blue-600 to-blue-800"
+              >
+                <i class="fas fa-file-word skill-icon"></i>
+              </div>
+              <div class="skill-name text-black dark:text-white">Word</div>
+              <div class="skill-level">
+                <div class="skill-level-fill" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Testimonials Section with Add Feature -->
+    <section id="testimonials" class="py-16 sm:py-20 md:py-32 scroll-mt-20 md:scroll-mt-1">
+      <div class="container mx-auto px-4 sm:px-6">
+        <div
+          class="flex flex-col sm:flex-row justify-between items-center mb-12 sm:mb-16"
+        >
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-0">
+            <span class="relative gradient-bg bg-clip-text text-transparent">
+              Client & Peer Reviews
+            </span>
+          </h2>
+          <button
+            id="add-testimonial-btn"
+            class="px-6 py-3 rounded-full bg-gradient-to-r from-electric-blue to-purple-glow text-white font-medium hover:shadow-glow-strong transform hover:scale-105 transition-all duration-300"
+          >
+            <i class="fas fa-plus mr-2"></i> Add Testimonial
+          </button>
+        </div>
+
+        <div id="testimonials-grid" class="card-grid cols-3 relative">
+          <!-- Empty State Message -->
+          <div id="empty-testimonial-msg" class="col-span-full flex flex-col items-center justify-center py-16 text-center">
+            <div class="w-20 h-20 mb-6 rounded-full bg-gray-200 dark:bg-gray-800/30 flex items-center justify-center border border-gray-300 dark:border-gray-700/50">
+              <i class="fas fa-comment-dots text-4xl text-gray-400 dark:text-gray-500"></i>
+            </div>
+            <h3 class="text-xl font-medium text-gray-800 dark:text-gray-300 mb-2">Belum ada ulasan</h3>
+            <p class="text-gray-600 dark:text-gray-500 text-sm max-w-md">
+              Jadilah yang pertama meninggalkan pesan, kesan, atau ulasan mengenai kolaborasi dan proyek yang telah saya kerjakan!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Contact Section -->
+    <section
+      id="contact"
+      class="py-16 sm:py-2 md:py-8 scroll-mt-20 bg-slate-100 dark:bg-gray-900"
+    >
+      <div class="container mx-auto px-4 sm:px-6">
+        <h2
+          class="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-8 text-center"
+        >
+          <span class="relative gradient-bg bg-clip-text text-transparent">
+            Get In Touch
+          </span>
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <div>
+            <h3
+              class="text-xl sm:text-2xl font-bold mb-6 gradient-bg bg-clip-text text-transparent"
+            >
+              Contact Information
+            </h3>
+
+            <div class="space-y-6">
+              <div
+                class="flex items-start p-4 rounded-lg bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-r from-electric-blue to-purple-glow flex items-center justify-center mr-4 flex-shrink-0"
+                >
+                  <i class="fas fa-map-marker-alt text-white"></i>
+                </div>
+                <div>
+                  <h4 class="text-base sm:text-lg font-medium mb-1">
+                    Location
+                  </h4>
+                  <p
+                    class="text-gray-600 dark:text-gray-400 text-sm sm:text-base"
+                  >
+                    Bekasi, Indonesia
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="flex items-start p-4 rounded-lg bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-r from-green-glow to-emerald-500 flex items-center justify-center mr-4 flex-shrink-0"
+                >
+                  <i class="fas fa-envelope text-white"></i>
+                </div>
+                <div>
+                  <h4 class="text-base sm:text-lg font-medium mb-1">Email</h4>
+                  <p
+                    class="text-gray-600 dark:text-gray-400 text-sm sm:text-base"
+                  >
+                    pakihaaao1@gmail.com
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="flex items-start p-4 rounded-lg bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-glow to-pink-glow flex items-center justify-center mr-4 flex-shrink-0"
+                >
+                  <i class="fas fa-phone text-white"></i>
+                </div>
+                <div>
+                  <h4 class="text-base sm:text-lg font-medium mb-1">Phone</h4>
+                  <p
+                    class="text-gray-600 dark:text-gray-400 text-sm sm:text-base"
+                  >
+                    +62 812 1031 3020
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="flex items-start p-4 rounded-lg bg-gradient-to-r from-orange-500/10 to-red-500/10 border border-orange-500/20"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-r from-orange-glow to-red-500 flex items-center justify-center mr-4 flex-shrink-0"
+                >
+                  <i class="fas fa-globe text-white"></i>
+                </div>
+                <div>
+                  <h4 class="text-base sm:text-lg font-medium mb-1">Website</h4>
+                  <p
+                    class="text-gray-600 dark:text-gray-400 text-sm sm:text-base"
+                  >
+                    https://pakihaaao1.github.io/
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3
+              class="text-xl sm:text-2xl font-bold mb-6 gradient-bg bg-clip-text text-transparent"
+            >
+              Send Me a Message
+            </h3>
+            <form id="emailForm" class="space-y-6">
+              <div class="relative">
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-input w-full px-4 py-3 bg-transparent border-2 border-gray-300 dark:border-gray-700 rounded-lg focus:border-electric-blue focus:outline-none focus:shadow-glow transition-all duration-300 text-gray-800 dark:text-gray-200"
+                  placeholder=" "
+                  required
+                />
+                <label
+                  for="name"
+                  class="floating-label absolute left-4 top-3 text-gray-500 dark:text-gray-400"
+                  >Your Name</label
+                >
+              </div>
+
+              <div class="relative">
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input w-full px-4 py-3 bg-transparent border-2 border-gray-300 dark:border-gray-700 rounded-lg focus:border-electric-blue focus:outline-none focus:shadow-glow transition-all duration-300 text-gray-800 dark:text-gray-200"
+                  placeholder=" "
+                  required
+                />
+                <label
+                  for="email"
+                  class="floating-label absolute left-4 top-3 text-gray-500 dark:text-gray-400"
+                  >Your Email</label
+                >
+              </div>
+
+              <div class="relative">
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  class="form-input w-full px-4 py-3 bg-transparent border-2 border-gray-300 dark:border-gray-700 rounded-lg focus:border-electric-blue focus:outline-none focus:shadow-glow transition-all duration-300 text-gray-800 dark:text-gray-200"
+                  placeholder=" "
+                  required
+                />
+                <label
+                  for="subject"
+                  class="floating-label absolute left-4 top-3 text-gray-500 dark:text-gray-400"
+                  >Subject</label
+                >
+              </div>
+
+              <div class="relative">
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  class="form-input w-full px-4 py-3 bg-transparent border-2 border-gray-300 dark:border-gray-700 rounded-lg focus:border-electric-blue focus:outline-none focus:shadow-glow transition-all duration-300 text-gray-800 dark:text-gray-200"
+                  placeholder=" "
+                  required
+                ></textarea>
+                <label
+                  for="message"
+                  class="floating-label absolute left-4 top-3 text-gray-500 dark:text-gray-400"
+                  >Your Message</label
+                >
+              </div>
+
+              <button
+                type="submit"
+                class="w-full px-6 py-3 rounded-lg bg-gradient-to-r from-electric-blue via-purple-glow to-pink-glow text-white font-medium hover:shadow-glow-strong transform hover:scale-105 transition-all duration-300"
+              >
+                <i class="fas fa-paper-plane mr-2"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Footer -->
+    <footer
+      class="py-8 bg-gradient-to-r from-gray-900 via-gray-800 to-black text-white"
+    >
+      <div class="container mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="mb-4 md:mb-0">
+            <a href="#" class="text-xl sm:text-2xl font-bold">
+              <span class="gradient-bg bg-clip-text text-transparent"></span
+              ><span class="text-electric-blue">Faqih Abdullah</span>
+            </a>
+          </div>
+
+          <div class="flex space-x-6 mb-4 md:mb-0">
+            <a
+              href="https://github.com/pakihaaa01"
+              class="w-12 h-12 rounded-full bg-gradient-to-r from-gray-700 to-gray-900 flex items-center justify-center text-white hover:from-electric-blue hover:to-purple-glow hover:shadow-glow transform hover:scale-110 transition-all duration-300"
+            >
+              <i class="fab fa-github text-xl"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/faqih-abdullah-1203a8315/"
+              class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-600 to-blue-800 flex items-center justify-center text-white hover:from-electric-blue hover:to-purple-glow hover:shadow-glow transform hover:scale-110 transition-all duration-300"
+            >
+              <i class="fab fa-linkedin-in text-xl"></i>
+            </a>
+            <a
+              href="https://www.instagram.com/pakihaaa"
+              class="w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center text-white hover:from-electric-blue hover:to-purple-glow hover:shadow-glow transform hover:scale-110 transition-all duration-300"
+            >
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a
+              href="https://www.tiktok.com/@pakihaaa"
+              class="w-12 h-12 rounded-full bg-gradient-to-r from-black to-gray-800 flex items-center justify-center text-white hover:from-electric-blue hover:to-purple-glow hover:shadow-glow transform hover:scale-110 transition-all duration-300"
+            >
+              <i class="fab fa-tiktok text-xl"></i>
+            </a>
+          </div>
+
+          <div class="text-gray-400 text-sm">
+            &copy; <span id="current-year">2025</span> Faqih Abdullah. All
+            rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Add Testimonial Modal -->
+    <div id="testimonial-modal" class="modal">
+      <div class="modal-content">
+        <div class="flex justify-between items-center mb-6">
+          <h3
+            class="text-xl sm:text-2xl font-bold gradient-bg bg-clip-text text-transparent"
+          >
+            Add New Testimonial
+          </h3>
+          <button
+            id="close-modal"
+            class="text-gray-400 hover:text-white text-2xl"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <form id="testimonial-form" class="space-y-6">
+          <div class="relative">
+            <input
+              type="text"
+              id="client-name"
+              class="form-input w-full px-4 py-3 bg-transparent border-2 border-gray-300 dark:border-gray-700 rounded-lg focus:border-electric-blue focus:outline-none focus:shadow-glow transition-all duration-300 text-gray-800 dark:text-gray-200"
+              placeholder=" "
+              required
+            />
+            <label
+              for="client-name"
+              class="floating-label absolute left-4 top-3 text-gray-500 dark:text-gray-400"
+              >Client Name</label
+            >
+          </div>
+
+          <div class="relative">
+            <input
+              type="text"
+              id="client-position"
+              class="form-input w-full px-4 py-3 bg-transparent border-2 border-gray-300 dark:border-gray-700 rounded-lg focus:border-electric-blue focus:outline-none focus:shadow-glow transition-all duration-300 text-gray-800 dark:text-gray-200"
+              placeholder=" "
+              required
+            />
+            <label
+              for="client-position"
+              class="floating-label absolute left-4 top-3 text-gray-500 dark:text-gray-400"
+              >Position & Company</label
+            >
+          </div>
+
+          <div class="relative">
+            <input
+              type="url"
+              id="client-avatar"
+              class="form-input w-full px-4 py-3 bg-transparent border-2 border-gray-300 dark:border-gray-700 rounded-lg focus:border-electric-blue focus:outline-none focus:shadow-glow transition-all duration-300 text-gray-800 dark:text-gray-200"
+              placeholder=" "
+            />
+            <label
+              for="client-avatar"
+              class="floating-label absolute left-4 top-3 text-gray-500 dark:text-gray-400"
+              >Avatar URL (optional)</label
+            >
+          </div>
+
+          <div>
+            <label
+              class="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300"
+              >Rating</label
+            >
+            <div class="star-rating" id="star-rating">
+              <i class="star fas fa-star" data-rating="1"></i>
+              <i class="star fas fa-star" data-rating="2"></i>
+              <i class="star fas fa-star" data-rating="3"></i>
+              <i class="star fas fa-star" data-rating="4"></i>
+              <i class="star fas fa-star" data-rating="5"></i>
+            </div>
+          </div>
+
+          <div class="relative">
+            <textarea
+              id="testimonial-text"
+              rows="4"
+              class="form-input w-full px-4 py-3 bg-transparent border-2 border-gray-300 dark:border-gray-700 rounded-lg focus:border-electric-blue focus:outline-none focus:shadow-glow transition-all duration-300 text-gray-800 dark:text-gray-200"
+              placeholder=" "
+              required
+            ></textarea>
+            <label
+              for="testimonial-text"
+              class="floating-label absolute left-4 top-3 text-gray-500 dark:text-gray-400"
+              >Testimonial Text</label
+            >
+          </div>
+
+          <div class="flex gap-4">
+            <button
+              type="button"
+              id="cancel-testimonial"
+              class="flex-1 px-6 py-3 rounded-lg bg-transparent border-2 border-gray-500 text-gray-500 font-medium hover:bg-gray-500 hover:text-white transition-all duration-300"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="flex-1 px-6 py-3 rounded-lg bg-gradient-to-r from-electric-blue to-purple-glow text-white font-medium hover:shadow-glow-strong transform hover:scale-105 transition-all duration-300"
+            >
+              <i class="fas fa-plus mr-2"></i> Add Testimonial
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Enhanced JavaScript with Mobile Support -->
+    <script>
+      // Wrap all JavaScript in an IIFE to avoid global scope pollution
+      (function () {
+        "use strict";
+
+        // Initialize Supabase
+        const supabaseUrl = 'https://eqhczgenqfmlohibsale.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVxaGN6Z2VucWZtbG9oaWJzYWxlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NzM1ODMsImV4cCI6MjA5ODE0OTU4M30.jqK1mhheOJ52cUiCEiV50ydHthSSlybwr3JrP6hZpTA';
+        const supaClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+        // Initialize EmailJS with Public Key
+        emailjs.init("mz4Ihjr1BSnG7QVoq");
+        
+
+        // Global variables
+        let hasAnimated = false;
+        let selectedRating = 5;
+
+        // DOM Elements
+        const elements = {
+          themeToggle: document.getElementById("theme-toggle"),
+          html: document.documentElement,
+          mobileMenuButton: document.getElementById("mobile-menu-button"),
+          mobileMenu: document.getElementById("mobile-menu"),
+          emailForm: document.getElementById("emailForm"),
+          backToTopButton: document.getElementById("back-to-top"),
+          addTestimonialBtn: document.getElementById("add-testimonial-btn"),
+          testimonialModal: document.getElementById("testimonial-modal"),
+          closeModal: document.getElementById("close-modal"),
+          cancelTestimonial: document.getElementById("cancel-testimonial"),
+          testimonialForm: document.getElementById("testimonial-form"),
+          starRating: document.getElementById("star-rating"),
+          testimonialsGrid: document.getElementById("testimonials-grid"),
+          devName: document.getElementById("dev-name"),
+          devTitle: document.getElementById("dev-title"),
+          currentYear: document.getElementById("current-year"),
+        };
+
+        // Enhanced Mobile Detection
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+        // Email Form Handler
+        if (elements.emailForm) {
+          elements.emailForm.addEventListener("submit", function (e) {
+            e.preventDefault(); // Mencegah halaman reload
+
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            
+            // Ubah tombol jadi loading
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+            submitButton.disabled = true;
+
+            // ID EmailJS Milikmu
+            const serviceID = "service_6eyz64u"; 
+            const templateID = "template_gf74pw3";
+
+            // Proses kirim lewat EmailJS
+            emailjs.sendForm(serviceID, templateID, this)
+              .then(() => {
+                // Jika Berhasil
+                submitButton.innerHTML = '<i class="fas fa-check mr-2"></i> Sent Successfully!';
+                submitButton.style.background = "linear-gradient(to right, #10B981, #059669)"; // Warna hijau
+                elements.emailForm.reset(); // Kosongkan form
+
+                // Kembalikan tombol ke semula setelah 3 detik
+                setTimeout(() => {
+                  submitButton.innerHTML = originalText;
+                  submitButton.style.background = "";
+                  submitButton.disabled = false;
+                }, 3000);
+              })
+              .catch((error) => {
+                // Jika Gagal
+                alert("Terjadi kesalahan: " + error.text);
+                console.error("EmailJS Error:", error);
+                
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+              });
+          });
+        }
+
+        // Enhanced Theme Toggle with Mobile Support
+        if (elements.themeToggle) {
+          const handleThemeToggle = (e) => {
+            e.preventDefault();
+            elements.html.classList.toggle("dark");
+            localStorage.setItem(
+              "theme",
+              elements.html.classList.contains("dark") ? "dark" : "light"
+            );
+
+            elements.themeToggle.style.transform = "scale(0.8)";
+            setTimeout(() => {
+              elements.themeToggle.style.transform = "scale(1)";
+            }, 150);
+          };
+
+          elements.themeToggle.addEventListener("click", handleThemeToggle);
+          if (isTouch) {
+            elements.themeToggle.addEventListener("touchend", handleThemeToggle);
+          }
+
+          // Check for saved theme preference
+          if (localStorage.getItem("theme") === "light") {
+            elements.html.classList.remove("dark");
+          }
+        }
+
+        // Enhanced Mobile Menu Toggle
+        if (elements.mobileMenuButton && elements.mobileMenu) {
+          const toggleMobileMenu = (e) => {
+            e.preventDefault();
+            elements.mobileMenu.classList.toggle("hidden");
+          };
+
+          elements.mobileMenuButton.addEventListener("click", toggleMobileMenu);
+          if (isTouch) {
+            elements.mobileMenuButton.addEventListener("touchend", toggleMobileMenu);
+          }
+        }
+
+        // Enhanced Active Navigation Link
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        function updateActiveNavLink() {
+          let current = "";
+
+          sections.forEach((section) => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= sectionTop - 200) {
+              current = section.getAttribute("id");
+            }
+          });
+
+          navLinks.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href").substring(1) === current) {
+              link.classList.add("active");
+            }
+          });
+        }
+
+        // Enhanced scroll handling for mobile
+        let ticking = false;
+        function requestTick() {
+          if (!ticking) {
+            requestAnimationFrame(updateActiveNavLink);
+            ticking = true;
+            setTimeout(() => { ticking = false; }, 16);
+          }
+        }
+
+        window.addEventListener("scroll", requestTick, { passive: true });
+
+        // Enhanced Typing Effect
+        function typeEffect(element, text, speed = 100, delay = 0) {
+          if (!element) return;
+
+          setTimeout(() => {
+            element.textContent = "";
+            let i = 0;
+            const timer = setInterval(() => {
+              if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+              } else {
+                clearInterval(timer);
+              }
+            }, speed);
+          }, delay);
+        }
+
+        // Initialize typing effects
+        typeEffect(elements.devName, "Faqih Abdullah", 150);
+        typeEffect(
+          elements.devTitle,
+          "Full-Stack Developer | Mobile Enthusiast | Data Analyst",
+          100,
+          2000
+        );
+
+        // Enhanced Count Up Animation
+        const countUpElements = document.querySelectorAll(".count-up");
+
+        function animateCountUp() {
+          if (hasAnimated || !countUpElements.length) return;
+          hasAnimated = true;
+
+          countUpElements.forEach((element) => {
+            const target = parseInt(element.getAttribute("data-target"));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= target) {
+                element.textContent = target;
+                clearInterval(timer);
+              } else {
+                element.textContent = Math.floor(current);
+              }
+            }, 16);
+          });
+        }
+
+        // Enhanced Animate Skill Bars
+        function animateSkillBars() {
+          const skillBars = document.querySelectorAll(".skill-level-fill");
+          skillBars.forEach((bar, index) => {
+            setTimeout(() => {
+              bar.classList.add("animate");
+            }, index * 200);
+          });
+        }
+
+        // Enhanced Intersection Observer with Mobile Optimization
+        const observerOptions = {
+          threshold: isMobile ? 0.1 : 0.3,
+          rootMargin: isMobile ? "50px" : "0px"
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                if (entry.target.id === "skills") {
+                  animateCountUp();
+                  animateSkillBars();
+                }
+
+                const animatedElements = entry.target.querySelectorAll(
+                  ".skill-item, .project-card,  .testimonial-card"
+                );
+                animatedElements.forEach((el, index) => {
+                  setTimeout(() => {
+                    el.style.opacity = "1";
+                    el.style.transform = "translateY(0)";
+                  }, index * (isMobile ? 50 : 100));
+                });
+              }
+            });
+          },
+          observerOptions
+        );
+
+        sections.forEach((section) => {
+          observer.observe(section);
+        });
+
+        // Enhanced Back to Top Button
+        if (elements.backToTopButton) {
+          function updateBackToTopButton() {
+            if (window.pageYOffset > 300) {
+              elements.backToTopButton.classList.remove(
+                "opacity-0",
+                "invisible"
+              );
+              elements.backToTopButton.classList.add("opacity-100", "visible");
+            } else {
+              elements.backToTopButton.classList.remove(
+                "opacity-100",
+                "visible"
+              );
+              elements.backToTopButton.classList.add("opacity-0", "invisible");
+            }
+          }
+
+          window.addEventListener("scroll", updateBackToTopButton, { passive: true });
+
+          const scrollToTop = (e) => {
+            e.preventDefault();
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            });
+          };
+
+          elements.backToTopButton.addEventListener("click", scrollToTop);
+          if (isTouch) {
+            elements.backToTopButton.addEventListener("touchend", scrollToTop);
+          }
+        }
+
+        // Enhanced Testimonial Modal Functionality with Touch Support
+        if (elements.starRating) {
+          const stars = elements.starRating.querySelectorAll(".star");
+
+          stars.forEach((star, index) => {
+            const handleStarClick = (e) => {
+              e.preventDefault();
+              selectedRating = index + 1;
+              updateStarRating();
+            };
+
+            const handleStarHover = () => {
+              if (!isTouch) {
+                highlightStars(index + 1);
+              }
+            };
+
+            star.addEventListener("click", handleStarClick);
+            if (isTouch) {
+              star.addEventListener("touchend", handleStarClick);
+            } else {
+              star.addEventListener("mouseover", handleStarHover);
+            }
+          });
+
+          if (!isTouch) {
+            elements.starRating.addEventListener("mouseleave", () => {
+              updateStarRating();
+            });
+          }
+
+          function highlightStars(rating) {
+            stars.forEach((star, index) => {
+              if (index < rating) {
+                star.classList.add("active");
+              } else {
+                star.classList.remove("active");
+              }
+            });
+          }
+
+          function updateStarRating() {
+            highlightStars(selectedRating);
+          }
+
+          // Initialize star rating
+          updateStarRating();
+        }
+
+        // Enhanced Modal Controls with Touch Support
+        function closeTestimonialModal() {
+          if (elements.testimonialModal) {
+            elements.testimonialModal.classList.remove("show");
+            document.body.style.overflow = "auto";
+            if (elements.testimonialForm) {
+              elements.testimonialForm.reset();
+            }
+            selectedRating = 5;
+            if (elements.starRating) {
+              const stars = elements.starRating.querySelectorAll(".star");
+              stars.forEach((star, index) => {
+                if (index < selectedRating) {
+                  star.classList.add("active");
+                } else {
+                  star.classList.remove("active");
+                }
+              });
+            }
+          }
+        }
+
+        if (elements.addTestimonialBtn) {
+          const openModal = (e) => {
+            e.preventDefault();
+            elements.testimonialModal.classList.add("show");
+            document.body.style.overflow = "hidden";
+          };
+
+          elements.addTestimonialBtn.addEventListener("click", openModal);
+          if (isTouch) {
+            elements.addTestimonialBtn.addEventListener("touchend", openModal);
+          }
+        }
+
+        if (elements.closeModal) {
+          const closeModal = (e) => {
+            e.preventDefault();
+            closeTestimonialModal();
+          };
+
+          elements.closeModal.addEventListener("click", closeModal);
+          if (isTouch) {
+            elements.closeModal.addEventListener("touchend", closeModal);
+          }
+        }
+
+        if (elements.cancelTestimonial) {
+          const cancelModal = (e) => {
+            e.preventDefault();
+            closeTestimonialModal();
+          };
+
+          elements.cancelTestimonial.addEventListener("click", cancelModal);
+          if (isTouch) {
+            elements.cancelTestimonial.addEventListener("touchend", cancelModal);
+          }
+        }
+
+        if (elements.testimonialModal) {
+          elements.testimonialModal.addEventListener("click", (e) => {
+            if (e.target === elements.testimonialModal) {
+              closeTestimonialModal();
+            }
+          });
+        }
+
+        // FEATURE SUPABASE: RENDER, FETCH, & SUBMIT
+
+        function renderTestimonialCard(item) {
+            const newTestimonial = document.createElement("div");
+            newTestimonial.className = "testimonial-card rounded-xl p-4 sm:p-6 shadow-neuro-light dark:shadow-neuro-dark bg-light-card dark:bg-dark-card glass dark:glass border border-electric-blue/20";
+            newTestimonial.style.opacity = "0";
+            newTestimonial.style.transform = "translateY(30px)";
+
+            const starsHtml = Array(item.rating || 5).fill('<i class="fas fa-star"></i>').join("");
+            const avatarUrl = "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"; // Avatar default statis
+
+            newTestimonial.innerHTML = `
+              <div class="testimonial-content">
+                  <div class="flex items-center mb-4">
+                      <div class="flex text-yellow-400">${starsHtml}</div>
+                      <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">${item.rating}.0</span>
+                  </div>
+                  <p class="text-gray-600 dark:text-gray-400 mb-6 italic leading-relaxed text-sm sm:text-base">
+                      "${item.message}"
+                  </p>
+              </div>
+              <div class="flex items-center">
+                  <img src="${avatarUrl}" alt="${item.client_name}" class="w-12 h-12 rounded-full object-cover mr-4">
+                  <div>
+                      <h4 class="font-semibold text-gray-800 dark:text-white text-sm sm:text-base">${item.client_name}</h4>
+                      <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">${item.client_position}</p>
+                  </div>
+              </div>
+            `;
+
+            if (elements.testimonialsGrid) {
+                elements.testimonialsGrid.appendChild(newTestimonial);
+                setTimeout(() => {
+                    newTestimonial.style.opacity = "1";
+                    newTestimonial.style.transform = "translateY(0)";
+                    newTestimonial.style.transition = "all 0.6s ease-out";
+                }, 100);
+            }
+        }
+
+        // READ function: Pull data from the database when the web is opened
+        async function fetchTestimonials() {
+            const { data, error } = await supaClient
+                .from('testimonials')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error("Gagal menarik data Supabase:", error.message);
+                return;
+            }
+
+            if (data && data.length > 0) {
+                const emptyMsg = document.getElementById('empty-testimonial-msg');
+                if (emptyMsg) emptyMsg.style.display = 'none';
+                
+                data.forEach(item => renderTestimonialCard(item));
+            }
+        }
+        
+        fetchTestimonials();
+
+        // CREATE function: Save to database when form is submitted
+        if (elements.testimonialForm) {
+          elements.testimonialForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const submitButton = elements.testimonialForm.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Mengirim...';
+            submitButton.disabled = true;
+
+            const testimonialData = {
+                client_name: document.getElementById("client-name").value,
+                client_position: document.getElementById("client-position").value,
+                message: document.getElementById("testimonial-text").value,
+                rating: selectedRating
+            };
+
+            const { error } = await supaClient.from('testimonials').insert([testimonialData]);
+
+            if (error) {
+                alert("Gagal mengirim testimoni: " + error.message);
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+                return;
+            }
+
+            // If successful: Hide empty message, print on screen, close modal
+            const emptyMsg = document.getElementById('empty-testimonial-msg');
+            if (emptyMsg) emptyMsg.style.display = 'none';
+
+            renderTestimonialCard(testimonialData);
+            closeTestimonialModal();
+
+            submitButton.innerHTML = '<i class="fas fa-check mr-2"></i> Added Successfully!';
+            submitButton.style.background = "linear-gradient(to right, #10B981, #059669)";
+            
+            setTimeout(() => {
+              submitButton.innerHTML = originalText;
+              submitButton.style.background = "";
+              submitButton.disabled = false;
+            }, 2000);
+          });
+        }
+
+        // Enhanced smooth scrolling for navigation links with mobile support
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          const handleClick = function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+
+              if (
+                elements.mobileMenu &&
+                !elements.mobileMenu.classList.contains("hidden")
+              ) {
+                elements.mobileMenu.classList.add("hidden");
+              }
+            }
+          };
+
+          anchor.addEventListener("click", handleClick);
+          if (isTouch) {
+            anchor.addEventListener("touchend", handleClick);
+          }
+        });
+
+        // Set current year in footer
+        if (elements.currentYear) {
+          elements.currentYear.textContent = new Date().getFullYear();
+        }
+
+        // Enhanced keyboard navigation
+        document.addEventListener("keydown", (e) => {
+          if (
+            e.key === "Escape" &&
+            elements.testimonialModal &&
+            elements.testimonialModal.classList.contains("show")
+          ) {
+            closeTestimonialModal();
+          }
+        });
+
+        // Enhanced resize handler with debouncing
+        let resizeTimeout;
+        function handleResize() {
+          clearTimeout(resizeTimeout);
+          resizeTimeout = setTimeout(() => {
+          }, 250);
+        }
+
+        window.addEventListener("resize", handleResize, { passive: true });
+
+        // Enhanced initialization
+        function initializeApp() {
+
+          // Set initial opacity for animated elements
+          const animatedElements = document.querySelectorAll(
+            ".skill-item, .project-card, .testimonial-card"
+          );
+          animatedElements.forEach((el) => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(30px)";
+            el.style.transition = "all 0.6s ease-out";
+          });
+
+          // Prevent zoom on double tap for iOS
+          if (isTouch) {
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function (event) {
+              const now = (new Date()).getTime();
+              if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+              }
+              lastTouchEnd = now;
+            }, false);
+          }
+        }
+
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+          initializeApp();
+        }
+
+      })();
+    </script>
+  </body>
+</html>
